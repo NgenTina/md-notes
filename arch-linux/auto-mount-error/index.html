@@ -1,0 +1,1646 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://NgenTina.github.io/md-notes/arch-linux/auto-mount-error/">
+      
+      
+        <link rel="prev" href="../../guides/python-setup/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Auto Mount Error - Tina's Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arch-linux-hyprland" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tina&#39;s Documentation" class="md-header__button md-logo" aria-label="Tina's Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tina's Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Auto Mount Error
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tina&#39;s Documentation" class="md-nav__button md-logo" aria-label="Tina's Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Tina's Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/python-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arch Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Arch Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auto Mount Error
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auto Mount Error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#system-update-and-post-update-maintenance-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Update and Post-Update Maintenance Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-understanding-the-kernel-update-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Understanding the Kernel Update Problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Understanding the Kernel Update Problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happened-to-my-windows-drives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happened to my Windows drives?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-does-this-happen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why does this happen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-before-updating-arch-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Before Updating Arch Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-update-the-entire-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Update the Entire System
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-post-update-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Post-Update Procedure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Post-Update Procedure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-check-the-installed-kernel-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Check the installed kernel package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-check-the-currently-running-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Check the currently running kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-check-installed-kernel-module-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Check installed kernel module directories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-reboot-if-the-kernel-was-updated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Reboot if the kernel was updated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verify-the-system-after-reboot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verify the System After Reboot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Verify the System After Reboot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-running-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the running kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-ntfs3-filesystem-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the NTFS3 filesystem driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-whether-ntfs3-can-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether NTFS3 can load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verify-automatic-windows-drive-mounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Verify Automatic Windows Drive Mounting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Verify Automatic Windows Drive Mounting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-check-the-automount-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Check the automount services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-access-the-windows-drives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Access the Windows drives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-verify-that-the-drives-are-mounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Verify that the drives are mounted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-check-for-failed-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Check for failed services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting-if-windows-drives-fail-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting If Windows Drives Fail Again
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting If Windows Drives Fail Again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-mount-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the mount service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-kernel-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check kernel errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-systemd-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check systemd logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-errors-and-possible-causes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common errors and possible causes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-the-kernel-and-module-versions-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the kernel and module versions match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-my-recommended-routine-after-every-system-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. My Recommended Routine After Every System Update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-important-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Important References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#system-update-and-post-update-maintenance-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Update and Post-Update Maintenance Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-understanding-the-kernel-update-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Understanding the Kernel Update Problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Understanding the Kernel Update Problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happened-to-my-windows-drives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happened to my Windows drives?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-does-this-happen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why does this happen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-before-updating-arch-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Before Updating Arch Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-update-the-entire-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Update the Entire System
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-post-update-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Post-Update Procedure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Post-Update Procedure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-check-the-installed-kernel-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Check the installed kernel package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-check-the-currently-running-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Check the currently running kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-check-installed-kernel-module-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Check installed kernel module directories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-reboot-if-the-kernel-was-updated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Reboot if the kernel was updated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verify-the-system-after-reboot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verify the System After Reboot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Verify the System After Reboot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-running-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the running kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-ntfs3-filesystem-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the NTFS3 filesystem driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-whether-ntfs3-can-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether NTFS3 can load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verify-automatic-windows-drive-mounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Verify Automatic Windows Drive Mounting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Verify Automatic Windows Drive Mounting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-check-the-automount-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Check the automount services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-access-the-windows-drives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Access the Windows drives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-verify-that-the-drives-are-mounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Verify that the drives are mounted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-check-for-failed-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Check for failed services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting-if-windows-drives-fail-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting If Windows Drives Fail Again
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting If Windows Drives Fail Again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-mount-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the mount service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-kernel-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check kernel errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-systemd-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check systemd logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-errors-and-possible-causes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common errors and possible causes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-the-kernel-and-module-versions-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the kernel and module versions match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-my-recommended-routine-after-every-system-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. My Recommended Routine After Every System Update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-important-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Important References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="arch-linux-hyprland">Arch Linux + Hyprland</h1>
+<h2 id="system-update-and-post-update-maintenance-guide">System Update and Post-Update Maintenance Guide</h2>
+<p><strong>Environment:</strong> Arch Linux + Hyprland<br />
+<strong>Package manager:</strong> Pacman<br />
+<strong>Windows filesystem:</strong> NTFS3<br />
+<strong>Automatic mounting:</strong> systemd automount via <code>/etc/fstab</code></p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<p>Arch Linux is a rolling-release distribution. This means the system receives regular updates to packages, libraries, applications, drivers, and the Linux kernel.</p>
+<p>Unlike some other Linux distributions, Arch Linux expects users to maintain their systems regularly and understand important changes introduced by updates.</p>
+<p>The recommended command for updating the entire system is:</p>
+<pre><code class="language-bash">sudo pacman -Syu
+</code></pre>
+<p>However, updating packages does not automatically mean that every running process or kernel component is restarted.</p>
+<p>In particular, when the Linux kernel is updated, you should reboot the computer to start using the new kernel and its corresponding modules.</p>
+<p>This is important for hardware drivers, filesystem drivers, networking, graphics, and other kernel-dependent components.</p>
+<hr />
+<h2 id="2-understanding-the-kernel-update-problem">2. Understanding the Kernel Update Problem</h2>
+<h3 id="what-happened-to-my-windows-drives">What happened to my Windows drives?</h3>
+<p>I previously experienced a problem where my automatically mounted Windows drives disappeared after updating Arch Linux.</p>
+<p>My <code>/etc/fstab</code> configuration was still correct:</p>
+<pre><code class="language-fstab">UUID=B486CF0A86CECBD4 /mnt/Windows-C ntfs3 rw,uid=1000,gid=1000,windows_names,nofail,x-systemd.automount 0 0
+
+UUID=3636234936230A07 /mnt/Windows-D ntfs3 rw,uid=1000,gid=1000,windows_names,nofail,x-systemd.automount 0 0
+</code></pre>
+<p>However, both drives failed to mount.</p>
+<p>The error message was:</p>
+<pre><code class="language-text">unknown filesystem type 'ntfs3'
+</code></pre>
+<p>Further investigation revealed the following:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running kernel</td>
+<td>7.3.6-arch1-1</td>
+</tr>
+<tr>
+<td>Installed kernel modules</td>
+<td>7.3.9-arch1-1</td>
+</tr>
+<tr>
+<td>Required NTFS3 module</td>
+<td>Missing for running kernel</td>
+</tr>
+</tbody>
+</table>
+<p>I checked the kernel using:</p>
+<pre><code class="language-bash">uname -r
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">7.3.6-arch1-1
+</code></pre>
+<p>Then I checked the installed kernel modules:</p>
+<pre><code class="language-bash">ls /usr/lib/modules/
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">7.3.9-arch1-1
+</code></pre>
+<p>The problem was that my computer was still running the old kernel, but the old kernel's module directory had been replaced during the update.</p>
+<p>Consequently, the running kernel could not load the NTFS3 filesystem driver.</p>
+<p>The error was confirmed by:</p>
+<pre><code class="language-bash">sudo modprobe ntfs3
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">FATAL: Module ntfs3 not found in directory /lib/modules/7.3.6-arch1-1
+</code></pre>
+<h3 id="why-does-this-happen">Why does this happen?</h3>
+<p>When a kernel package is updated:</p>
+<ol>
+<li>Pacman installs the newer kernel and its modules.</li>
+<li>The currently running kernel remains in memory.</li>
+<li>The old kernel modules may be removed or replaced.</li>
+<li>The old running kernel may no longer be able to load modules from its corresponding module directory.</li>
+<li>Kernel-dependent functionality can fail until the computer reboots.</li>
+</ol>
+<p>This is expected behavior in the normal Arch Linux kernel update process, not necessarily a broken system update.</p>
+<p><strong>Solution:</strong> Reboot after a kernel update so the computer starts using the newly installed kernel.</p>
+<hr />
+<h2 id="3-before-updating-arch-linux">3. Before Updating Arch Linux</h2>
+<p>Before performing an update, check the latest Arch Linux announcements for any manual intervention requirements.</p>
+<p>Official Arch Linux news:</p>
+<p>https://archlinux.org/news/</p>
+<p>This is particularly important because some updates require additional user actions.</p>
+<hr />
+<h2 id="4-update-the-entire-system">4. Update the Entire System</h2>
+<p>Open a terminal and execute:</p>
+<pre><code class="language-bash">sudo pacman -Syu
+</code></pre>
+<p>Explanation:</p>
+<ul>
+<li><code>-S</code>: Synchronize packages.</li>
+<li><code>-y</code>: Refresh package databases.</li>
+<li><code>-u</code>: Upgrade installed packages.</li>
+</ul>
+<p>This performs a full system upgrade.</p>
+<p><strong>Important:</strong> Arch Linux does not support partial upgrades.</p>
+<p>Avoid using:</p>
+<pre><code class="language-bash">sudo pacman -Sy
+</code></pre>
+<p>followed by installing individual packages without upgrading the entire system.</p>
+<p>Always prefer:</p>
+<pre><code class="language-bash">sudo pacman -Syu
+</code></pre>
+<p>Read the terminal output carefully. Pay attention to warnings, package conflicts, <code>.pacnew</code> files, and instructions requiring manual intervention.</p>
+<hr />
+<h2 id="5-post-update-procedure">5. Post-Update Procedure</h2>
+<p>After the update finishes, follow these steps.</p>
+<h3 id="step-1-check-the-installed-kernel-package">Step 1: Check the installed kernel package</h3>
+<p>For the standard Arch Linux kernel:</p>
+<pre><code class="language-bash">pacman -Q linux
+</code></pre>
+<p>This displays the installed kernel package version.</p>
+<p>If you use another kernel, check the corresponding package, such as <code>linux-lts</code> or <code>linux-zen</code>.</p>
+<h3 id="step-2-check-the-currently-running-kernel">Step 2: Check the currently running kernel</h3>
+<pre><code class="language-bash">uname -r
+</code></pre>
+<p>This displays the kernel currently running in memory.</p>
+<h3 id="step-3-check-installed-kernel-module-directories">Step 3: Check installed kernel module directories</h3>
+<pre><code class="language-bash">ls /usr/lib/modules/
+</code></pre>
+<p>Compare the running kernel release with the available module directories.</p>
+<p>For example:</p>
+<pre><code class="language-text">Running kernel:
+7.3.9-arch1-1
+
+Installed modules:
+7.3.9-arch1-1
+</code></pre>
+<p>These should correspond.</p>
+<p>Note that the package version shown by <code>pacman -Q linux</code> and the release string shown by <code>uname -r</code> use different version formats. Compare the kernel release with the module directory rather than expecting those two strings to be identical.</p>
+<h3 id="step-4-reboot-if-the-kernel-was-updated">Step 4: Reboot if the kernel was updated</h3>
+<p>If the update installed a new kernel, reboot:</p>
+<pre><code class="language-bash">sudo reboot
+</code></pre>
+<p>This ensures that the new kernel is loaded into memory.</p>
+<p><strong>My recommendation:</strong> After a kernel update, reboot before continuing normal work, particularly if you depend on kernel modules for your hardware or filesystems.</p>
+<hr />
+<h2 id="6-verify-the-system-after-reboot">6. Verify the System After Reboot</h2>
+<p>After logging back into Hyprland, open a terminal.</p>
+<h3 id="check-the-running-kernel">Check the running kernel</h3>
+<pre><code class="language-bash">uname -r
+</code></pre>
+<h3 id="check-the-ntfs3-filesystem-driver">Check the NTFS3 filesystem driver</h3>
+<pre><code class="language-bash">modinfo ntfs3
+</code></pre>
+<p>A successful result should show information similar to:</p>
+<pre><code class="language-text">filename: /lib/modules/7.3.9-arch1-1/kernel/fs/ntfs3/ntfs3.ko.zst
+description: ntfs3 read/write filesystem
+license: GPL
+</code></pre>
+<p>The actual version and path will depend on your installed kernel.</p>
+<h3 id="check-whether-ntfs3-can-load">Check whether NTFS3 can load</h3>
+<pre><code class="language-bash">sudo modprobe ntfs3
+</code></pre>
+<p>Then:</p>
+<pre><code class="language-bash">lsmod | grep ntfs3
+</code></pre>
+<p>Note: If NTFS3 is built into the kernel rather than provided as a loadable module, it may not appear in <code>lsmod</code>. In that situation, <code>modinfo</code> and an actual mount test are more useful.</p>
+<hr />
+<h2 id="7-verify-automatic-windows-drive-mounting">7. Verify Automatic Windows Drive Mounting</h2>
+<p>My Windows partitions use systemd automount through <code>/etc/fstab</code>.</p>
+<p>Current configuration:</p>
+<table>
+<thead>
+<tr>
+<th>Drive</th>
+<th>Partition</th>
+<th>UUID</th>
+<th>Mount point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows C</td>
+<td>nvme0n1p3</td>
+<td>B486CF0A86CECBD4</td>
+<td>/mnt/Windows-C</td>
+</tr>
+<tr>
+<td>Windows D</td>
+<td>nvme0n1p5</td>
+<td>3636234936230A07</td>
+<td>/mnt/Windows-D</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-1-check-the-automount-services">Step 1: Check the automount services</h3>
+<pre><code class="language-bash">systemctl status 'mnt-Windows\x2dC.automount'
+</code></pre>
+<pre><code class="language-bash">systemctl status 'mnt-Windows\x2dD.automount'
+</code></pre>
+<p>When waiting for access, the automount units should normally show:</p>
+<pre><code class="language-text">Active: active (waiting)
+</code></pre>
+<h3 id="step-2-access-the-windows-drives">Step 2: Access the Windows drives</h3>
+<pre><code class="language-bash">ls /mnt/Windows-C
+</code></pre>
+<pre><code class="language-bash">ls /mnt/Windows-D
+</code></pre>
+<p>These commands trigger systemd automount.</p>
+<h3 id="step-3-verify-that-the-drives-are-mounted">Step 3: Verify that the drives are mounted</h3>
+<pre><code class="language-bash">findmnt | grep -i Windows
+</code></pre>
+<p>You should see both mount points with the NTFS3 filesystem.</p>
+<h3 id="step-4-check-for-failed-services">Step 4: Check for failed services</h3>
+<pre><code class="language-bash">systemctl --failed
+</code></pre>
+<p>This helps identify services that failed during startup or after an update.</p>
+<hr />
+<h2 id="8-troubleshooting-if-windows-drives-fail-again">8. Troubleshooting If Windows Drives Fail Again</h2>
+<p>If the Windows drives do not mount, do not immediately modify <code>/etc/fstab</code>.</p>
+<p>Diagnose the problem first.</p>
+<h3 id="check-the-mount-service">Check the mount service</h3>
+<pre><code class="language-bash">systemctl status 'mnt-Windows\x2dC.mount' --no-pager -l
+</code></pre>
+<pre><code class="language-bash">systemctl status 'mnt-Windows\x2dD.mount' --no-pager -l
+</code></pre>
+<h3 id="check-kernel-errors">Check kernel errors</h3>
+<pre><code class="language-bash">sudo journalctl -b -k | grep -iE 'ntfs|I/O error|failed' | tail -40
+</code></pre>
+<h3 id="check-systemd-logs">Check systemd logs</h3>
+<pre><code class="language-bash">sudo journalctl -b \
+-u 'mnt-Windows\x2dC.mount' \
+-u 'mnt-Windows\x2dD.mount' \
+--no-pager -n 60
+</code></pre>
+<h3 id="common-errors-and-possible-causes">Common errors and possible causes</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Possible cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unknown filesystem type 'ntfs3'</code></td>
+<td>NTFS3 driver unavailable</td>
+</tr>
+<tr>
+<td><code>Module ntfs3 not found</code></td>
+<td>Kernel/module mismatch or missing module</td>
+</tr>
+<tr>
+<td><code>start-limit-hit</code></td>
+<td>systemd has stopped retrying a repeatedly failing mount</td>
+</tr>
+<tr>
+<td><code>NTFS is hibernated</code></td>
+<td>Windows Fast Startup or hibernation</td>
+</tr>
+<tr>
+<td><code>wrong fs type</code></td>
+<td>Filesystem or mount configuration problem</td>
+</tr>
+<tr>
+<td><code>Dependency failed</code></td>
+<td>A required systemd dependency failed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="if-the-kernel-and-module-versions-match">If the kernel and module versions match</h3>
+<p>If the NTFS3 driver is available but the systemd mount units remain failed, reset their failed states:</p>
+<pre><code class="language-bash">sudo systemctl reset-failed \
+'mnt-Windows\x2dC.mount' \
+'mnt-Windows\x2dD.mount'
+</code></pre>
+<p>Restart the automount units:</p>
+<pre><code class="language-bash">sudo systemctl restart \
+'mnt-Windows\x2dC.automount' \
+'mnt-Windows\x2dD.automount'
+</code></pre>
+<p>Test again:</p>
+<pre><code class="language-bash">ls /mnt/Windows-C
+ls /mnt/Windows-D
+</code></pre>
+<p>Only do this after resolving the underlying mount error.</p>
+<p><strong>Important:</strong> Do not use <code>ntfsfix</code>, force mounting, or formatting as an initial troubleshooting step. If Windows has left a partition hibernated, resolve that condition safely first.</p>
+<hr />
+<h2 id="9-my-recommended-routine-after-every-system-update">9. My Recommended Routine After Every System Update</h2>
+<p>This is the simple routine I intend to follow whenever I update Arch Linux.</p>
+<p><strong>Before updating:</strong></p>
+<pre><code class="language-bash"># Check Arch Linux announcements
+# https://archlinux.org/news/
+</code></pre>
+<p><strong>Perform the full update:</strong></p>
+<pre><code class="language-bash">sudo pacman -Syu
+</code></pre>
+<p><strong>Check the kernel:</strong></p>
+<pre><code class="language-bash">pacman -Q linux
+uname -r
+ls /usr/lib/modules/
+</code></pre>
+<p><strong>If the kernel was updated:</strong></p>
+<pre><code class="language-bash">sudo reboot
+</code></pre>
+<p><strong>After reboot:</strong></p>
+<pre><code class="language-bash">uname -r
+modinfo ntfs3
+</code></pre>
+<p><strong>Check Windows drives:</strong></p>
+<pre><code class="language-bash">ls /mnt/Windows-C
+ls /mnt/Windows-D
+</code></pre>
+<p><strong>Check failed services:</strong></p>
+<pre><code class="language-bash">systemctl --failed
+</code></pre>
+<hr />
+<h2 id="10-important-references">10. Important References</h2>
+<p>The following are official Arch Linux documentation resources.</p>
+<ol>
+<li><strong>ArchWiki – System Maintenance</strong></li>
+</ol>
+<p>https://wiki.archlinux.org/title/System_maintenance</p>
+<p>Covers system upgrades, partial upgrades, rebooting after updates, logs, and general maintenance.</p>
+<ol>
+<li><strong>ArchWiki – Kernel</strong></li>
+</ol>
+<p>https://wiki.archlinux.org/title/Kernel</p>
+<p>Explains Linux kernel packages, kernel installation, and kernel management.</p>
+<ol>
+<li><strong>ArchWiki – Kernel Module</strong></li>
+</ol>
+<p>https://wiki.archlinux.org/title/Kernel_module</p>
+<p>Explains how kernel modules work, where they are stored, and how to inspect them using <code>uname</code>, <code>lsmod</code>, and <code>modinfo</code>.</p>
+<ol>
+<li><strong>ArchWiki – General Troubleshooting</strong></li>
+</ol>
+<p>https://wiki.archlinux.org/title/General_troubleshooting</p>
+<p>Explains problems that can occur after kernel upgrades, including missing kernel modules and filesystem mounting failures.</p>
+<ol>
+<li><strong>ArchWiki – Pacman</strong></li>
+</ol>
+<p>https://wiki.archlinux.org/title/Pacman</p>
+<p>Explains package management and the correct system upgrade procedure.</p>
+<hr />
+<h2 id="final-conclusion">Final Conclusion</h2>
+<p>The problem with my Windows drives was not caused by a corrupted partition, incorrect UUID, or broken <code>/etc/fstab</code> configuration.</p>
+<p>The actual cause was a mismatch between the running Linux kernel and the installed kernel modules after a system update.</p>
+<p>The fix was straightforward:</p>
+<ol>
+<li>Update Arch Linux using <code>sudo pacman -Syu</code>.</li>
+<li>Reboot after a kernel update.</li>
+<li>Verify that the running kernel and installed modules correspond.</li>
+<li>Verify the NTFS3 driver.</li>
+<li>Check that both Windows drives mount correctly.</li>
+</ol>
+<p><strong>The most important lesson: After updating the Linux kernel on Arch Linux, reboot the system to ensure that the new kernel and its modules are being used together.</strong></p>
+<p>This is now my standard post-update maintenance routine for Arch Linux + Hyprland.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
