@@ -1,0 +1,15 @@
+site_name: Tina's Documentation
+
+site_url: https://<your-username>.github.io/md-notes/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - search.highlight
+    - content.code.copy
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - Python Setup: guides/python-setup.md

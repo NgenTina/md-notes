@@ -1,0 +1,20 @@
+[project]
+name = "md-notes"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tna", email = "ngentina12345@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.8.3",
+]
+
+[project.scripts]
+md-notes = "md_notes:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
