@@ -1,6 +1,6 @@
 site_name: Tina's Documentation
 
-site_url: https://<your-username>.github.io/md-notes/
+site_url: https://NgenTina.github.io/md-notes/
 theme:
   name: material
   features:
