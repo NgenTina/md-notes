@@ -13,3 +13,6 @@ nav:
   - Guides:
       - Getting Started: guides/getting-started.md
       - Python Setup: guides/python-setup.md
+
+  - Arch Linux:
+      - Auto Mount Error: arch-linux/auto-mount-error.md
